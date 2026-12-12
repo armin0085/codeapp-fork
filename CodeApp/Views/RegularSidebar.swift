@@ -13,6 +13,7 @@ private var REGULAR_SIDEBAR_MIN_WIDTH: CGFloat = DefaultUIState.SIDEBAR_WIDTH
 struct RegularSidebar: View {
     @EnvironmentObject var activityBarManager: ActivityBarManager
     @EnvironmentObject var stateManager: MainStateManager
+    @ObservedObject var wallpaperStore = WallpaperStore.shared
 
     @SceneStorage("sidebar.width") var sideBarWidth: Double = DefaultUIState.SIDEBAR_WIDTH
     @SceneStorage("activitybar.selected.item") var activeItemId: String = DefaultUIState
@@ -43,7 +44,7 @@ struct RegularSidebar: View {
 
     var body: some View {
         ZStack(alignment: .center) {
-            Color.init(id: "sideBar.background")
+            (wallpaperStore.isActive ? Color.clear : Color.init(id: "sideBar.background"))
             if !stateManager.isSystemExtensionsInitialized {
                 ProgressView()
             } else if let item = activityBarManager.itemForItemID(itemID: activeItemId),
@@ -70,6 +71,6 @@ struct RegularSidebar: View {
                 maxWidth
             )
         )
-        .background(Color.init(id: "sideBar.background"))
+        .background((wallpaperStore.isActive ? Color.clear : Color.init(id: "sideBar.background")))
     }
 }

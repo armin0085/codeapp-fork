@@ -152,7 +152,10 @@ class RunestoneTheme: Runestone.Theme {
     private var baseTheme = DefaultTheme()
     private var editorFont: UIFont
     var backgroundColor: UIColor? {
-        UIColor(hex: vsColors["editor.background"] ?? "")
+        guard let color = UIColor(hex: vsColors["editor.background"] ?? "") else { return nil }
+        // Translucent editor over the wallpaper when one is active; the
+        // dim slider darkens the image behind it for readability.
+        return WallpaperStore.shared.isActive ? color.withAlphaComponent(0.62) : color
     }
 
     init(vsTheme: Theme) {

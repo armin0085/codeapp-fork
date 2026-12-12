@@ -50,8 +50,9 @@ extension View {
             background {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .glassEffect(
-                        WallpaperStore.shared.isActive ? .clear : .regular,
+                        .regular,
                         in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .shadow(color: Color.black.opacity(0.35), radius: 10, x: 0, y: 4)
                     .padding(.vertical, 6)
                     .padding(.horizontal, 3)
             }

@@ -251,6 +251,8 @@ private struct MainView: View {
                 }
             }
         }
+        .onChange(of: wallpaperStore.enabled) { _ in App.updateView() }
+        .onChange(of: wallpaperStore.image != nil) { _ in App.updateView() }
         .onChange(of: runeStoneEditorEnabled) { _ in
             App.setUpEditorInstance()
         }
