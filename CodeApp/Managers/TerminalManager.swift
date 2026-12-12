@@ -318,6 +318,33 @@ class TerminalManager: ObservableObject {
     /// Routes one provider's output to its owning terminal only. Overwrites
     /// the shared WorkSpaceStorage-level callbacks set at connect time, which
     /// would otherwise send every session's output to a single terminal.
+    /// Re-wire every remote terminal to a fresh provider after a silent
+    /// reconnect (e.g. foreground return). Sibling sessions reattach to
+    /// their tmux sessions on the server, so scrollback/state survives.
+    func respawnRemoteTerminals(primary: TerminalServiceProvider) {
+        assertMainThread()
+        terminalServiceProvider = primary
+        if let sftpPrimary = primary as? SFTPTerminalServiceProvider {
+            remoteProviderFactory = { [weak sftpPrimary] in
+                sftpPrimary?.makeSiblingProvider()
+            }
+        } else {
+            remoteProviderFactory = nil
+        }
+        for terminal in terminals {
+            guard terminal.terminalServiceProvider is SFTPTerminalServiceProvider else {
+                continue
+            }
+            if terminal.id == activeTerminalId {
+                attachRemoteProvider(primary, to: terminal)
+            } else if let sftpPrimary = primary as? SFTPTerminalServiceProvider,
+                let sibling = sftpPrimary.makeSiblingProvider()
+            {
+                attachRemoteProvider(sibling, to: terminal)
+            }
+        }
+    }
+
     private func attachRemoteProvider(
         _ provider: TerminalServiceProvider, to terminal: TerminalInstance?
     ) {

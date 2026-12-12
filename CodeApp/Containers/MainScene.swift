@@ -140,6 +140,7 @@ private struct MainView: View {
 
     @Environment(\.horizontalSizeClass) var horizontalSizeClass
     @Environment(\.colorScheme) var colorScheme: ColorScheme
+    @Environment(\.scenePhase) var scenePhase
 
     @AppStorage("changelog.lastread") var changeLogLastReadVersion = "0.0"
     @AppStorage("runeStoneEditorEnabled") var runeStoneEditorEnabled: Bool = true
@@ -240,6 +241,15 @@ private struct MainView: View {
         )
         .onChange(of: colorScheme) { newValue in
             App.updateView()
+        }
+        .onChange(of: scenePhase) { phase in
+            if phase == .active {
+                App.workSpaceStorage.reconnectIfNeeded { provider in
+                    if let provider {
+                        App.terminalManager.respawnRemoteTerminals(primary: provider)
+                    }
+                }
+            }
         }
         .onChange(of: runeStoneEditorEnabled) { _ in
             App.setUpEditorInstance()

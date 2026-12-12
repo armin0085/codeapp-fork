@@ -29,6 +29,19 @@ class WorkSpaceStorage: ObservableObject {
     private var fss: [String: FileSystemProvider] = [:]
     private var isConnecting = false
 
+    /// Last remote connection, kept in memory so a dropped session (e.g.
+    /// iOS suspending the app in the background) can silently reconnect on
+    /// foreground return. Cleared only by an explicit user disconnect.
+    struct LastRemoteConnection {
+        let host: URL
+        let authenticationMode: RemoteAuthenticationMode
+        let jumpServer: URL?
+        let jumpAuthenticationMode: RemoteAuthenticationMode?
+        let onRequestInteractiveKeyboard: (String) async -> String
+    }
+
+    private(set) var lastRemoteConnection: LastRemoteConnection?
+
     enum FSError: String, LocalizedError {
         case NotImplemented = "errors.fs.not_implemented"
         case SchemeNotRegistered = "errors.fs.scheme_not_registered"
@@ -111,6 +124,10 @@ class WorkSpaceStorage: ObservableObject {
             return
         }
         isConnecting = true
+        lastRemoteConnection = LastRemoteConnection(
+            host: host, authenticationMode: authenticationModeForHost,
+            jumpServer: jumpServer, jumpAuthenticationMode: authenticationModeForJumpServer,
+            onRequestInteractiveKeyboard: onRequestInteractiveKeyboard)
         _connectToServer(
             host: host,
             authenticationMode: authenticationModeForHost,
@@ -134,6 +151,10 @@ class WorkSpaceStorage: ObservableObject {
             return
         }
         isConnecting = true
+        lastRemoteConnection = LastRemoteConnection(
+            host: host, authenticationMode: authenticationMode,
+            jumpServer: nil, jumpAuthenticationMode: nil,
+            onRequestInteractiveKeyboard: onRequestInteractiveKeyboard)
         _connectToServer(
             host: host, authenticationMode: authenticationMode,
             onRequestInteractiveKeyboard: onRequestInteractiveKeyboard, sftpJumpHost: nil,
@@ -174,7 +195,11 @@ class WorkSpaceStorage: ObservableObject {
                     baseURL: host,
                     username: authenticationMode.credentials.user!,
                     didDisconnect: { error in
-                        self.disconnect()
+                        self.disconnect(preserveForReconnect: true)
+                        Task {
+                            try? await Task.sleep(nanoseconds: 2_000_000_000)
+                            self.reconnectIfNeeded()
+                        }
                     },
                     onRequestInteractiveKeyboard: onRequestInteractiveKeyboard,
                     onTerminalData: self.onTerminalDataAction)
@@ -226,13 +251,43 @@ class WorkSpaceStorage: ObservableObject {
         }
     }
 
-    func disconnect() {
+    func disconnect(preserveForReconnect: Bool = false) {
+        if !preserveForReconnect {
+            lastRemoteConnection = nil
+        }
         expandedCells.removeAll()
         directoryStorage.removeAll()
 
         fss[currentScheme!] = nil
 
         onRemoteDisconnectAction?()
+    }
+
+    /// Silently re-establish the last remote connection if it dropped
+    /// (iOS suspends background apps and kills sockets; the session on the
+    /// server survives via tmux). No-op while still connected/connecting.
+    func reconnectIfNeeded(onConnected: ((TerminalServiceProvider?) -> Void)? = nil) {
+        guard let last = lastRemoteConnection, fss["sftp"] == nil, !isConnecting else {
+            return
+        }
+        let completion: (Error?) -> Void = { error in
+            guard error == nil else { return }
+            onConnected?(self.terminalServiceProvider)
+        }
+        if let jumpServer = last.jumpServer,
+            let jumpAuthenticationMode = last.jumpAuthenticationMode
+        {
+            connectToServer(
+                host: last.host, authenticationModeForHost: last.authenticationMode,
+                jumpServer: jumpServer, authenticationModeForJumpServer: jumpAuthenticationMode,
+                onRequestInteractiveKeyboard: last.onRequestInteractiveKeyboard,
+                completionHandler: completion)
+        } else {
+            connectToServer(
+                host: last.host, authenticationMode: last.authenticationMode,
+                onRequestInteractiveKeyboard: last.onRequestInteractiveKeyboard,
+                completionHandler: completion)
+        }
     }
 
     /// Assign the callback that fires when a remote server has terminal data incoming
