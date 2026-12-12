@@ -365,7 +365,7 @@ class WorkSpaceStorage: ObservableObject {
     /// File-tree only filter (default ON): git/search internals bypass loadURL.
     private var shouldExcludeAssetDirectories: Bool {
         UserDefaults.standard.object(forKey: RemoteCoreConstants.excludeAssetDirectoriesKey)
-            as? Bool ?? true
+            as? Bool ?? false
     }
 
     private func loadURL(

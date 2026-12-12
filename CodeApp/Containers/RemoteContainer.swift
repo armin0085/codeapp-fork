@@ -12,7 +12,7 @@ import SwiftUI
 enum RemoteCoreConstants {
     // TODO: expose a Settings toggle bound to excludeAssetDirectoriesKey (default ON).
     static let excludedDirectoryNames: Set<String> = [
-        "node_modules", ".git", "DerivedData", "Pods", "3d",
+        "node_modules", ".git", "DerivedData", "Pods",
     ]
     static let excludeAssetDirectoriesKey = "excludeAssetDirectories"
 

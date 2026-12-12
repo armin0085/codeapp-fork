@@ -284,9 +284,8 @@ extension SFTPFileSystemProvider: FileSystemProvider {
                     // Resolve symbolic link to determine if it points to a directory
                     // TODO: Evaluate the performance penalty
                     if $0.isSymbolicLink,
-                        let realPath = self.session.sftp.resolveSymbolicLink(
-                            atPath: url.appendingPathComponent($0.filename).path),
-                        let info = self.session.sftp.infoForFile(atPath: realPath),
+                        let info = self.session.sftp.infoForFile(
+                            atPath: Self.normalizedSFTPPath(url.appendingPathComponent($0.filename).path)),
                         info.isDirectory
                     {
                         return url.appendingPathComponent($0.filename + "/")

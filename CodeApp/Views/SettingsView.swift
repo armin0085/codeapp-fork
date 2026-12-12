@@ -27,7 +27,7 @@ struct SettingsView: View {
         value: TerminalOptions())
     @AppStorage("runeStoneEditorEnabled") var runeStoneEditorEnabled: Bool = true
     @AppStorage("languageServiceEnabled") var languageServiceEnabled: Bool = true
-    @AppStorage("excludeAssetDirectories") var excludeAssetDirectories: Bool = true
+    @AppStorage("excludeAssetDirectories") var excludeAssetDirectories: Bool = false
 
     @State var showAllFonts = false
     @State var showsEraseAlert: Bool = false
