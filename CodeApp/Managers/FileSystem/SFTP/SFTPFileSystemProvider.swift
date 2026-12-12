@@ -253,10 +253,28 @@ extension SFTPFileSystemProvider: NMSSHSocketDelegate {
     }
 }
 
+extension SFTPFileSystemProvider {
+    /// Normalizes a path for the SFTP server. Windows OpenSSH servers return
+    /// home paths like "C:\Users\armin" and expect "C:/Users/armin" (forward
+    /// slashes, no leading slash) when opening directories; URL.path adds a
+    /// leading slash for "sftp://host/C:/..." URLs, which Windows rejects.
+    static func normalizedSFTPPath(_ rawPath: String) -> String {
+        var path = rawPath.replacingOccurrences(of: "\\", with: "/")
+        if path.hasPrefix("/"), path.count > 2 {
+            let driveIndex = path.index(after: path.startIndex)
+            let colonIndex = path.index(driveIndex, offsetBy: 1)
+            if path[driveIndex].isLetter, path[colonIndex] == ":" {
+                path = String(path.dropFirst())
+            }
+        }
+        return path
+    }
+}
+
 extension SFTPFileSystemProvider: FileSystemProvider {
     func contentsOfDirectory(at url: URL, completionHandler: @escaping ([URL]?, Error?) -> Void) {
         queue.async {
-            let files = self.session.sftp.contentsOfDirectory(atPath: url.path)
+            let files = self.session.sftp.contentsOfDirectory(atPath: Self.normalizedSFTPPath(url.path))
             guard let files = files else {
                 completionHandler(nil, SFTPError.FailedToPerformOperation)
                 return
@@ -280,7 +298,7 @@ extension SFTPFileSystemProvider: FileSystemProvider {
 
     func fileExists(at url: URL, completionHandler: @escaping (Bool) -> Void) {
         queue.async {
-            completionHandler(self.session.sftp.fileExists(atPath: url.path))
+            completionHandler(self.session.sftp.fileExists(atPath: Self.normalizedSFTPPath(url.path)))
         }
     }
 
@@ -288,7 +306,7 @@ extension SFTPFileSystemProvider: FileSystemProvider {
         at: URL, withIntermediateDirectories: Bool, completionHandler: @escaping (Error?) -> Void
     ) {
         queue.async {
-            let success = self.session.sftp.createDirectory(atPath: at.path)
+            let success = self.session.sftp.createDirectory(atPath: Self.normalizedSFTPPath(at.path))
             if success {
                 completionHandler(nil)
             } else {
@@ -305,7 +323,7 @@ extension SFTPFileSystemProvider: FileSystemProvider {
         }
 
         queue.async {
-            let success = self.session.sftp.copyContents(ofPath: at.path, toFileAtPath: to.path)
+            let success = self.session.sftp.copyContents(ofPath: Self.normalizedSFTPPath(at.path), toFileAtPath: Self.normalizedSFTPPath(to.path))
             if success {
                 completionHandler(nil)
             } else {
@@ -318,7 +336,7 @@ extension SFTPFileSystemProvider: FileSystemProvider {
         at: URL, to: URL, completionHandler: @escaping (Error?) -> Void
     ) {
         queue.async {
-            let data = self.session.sftp.contents(atPath: at.path)
+            let data = self.session.sftp.contents(atPath: Self.normalizedSFTPPath(at.path))
 
             guard let data = data else {
                 completionHandler(SFTPError.FailedToPerformOperation)
@@ -336,7 +354,7 @@ extension SFTPFileSystemProvider: FileSystemProvider {
 
     func moveItem(at: URL, to: URL, completionHandler: @escaping (Error?) -> Void) {
         queue.async {
-            let success = self.session.sftp.moveItem(atPath: at.path, toPath: to.path)
+            let success = self.session.sftp.moveItem(atPath: Self.normalizedSFTPPath(at.path), toPath: Self.normalizedSFTPPath(to.path))
             if success {
                 completionHandler(nil)
             } else {
@@ -347,7 +365,7 @@ extension SFTPFileSystemProvider: FileSystemProvider {
 
     func removeItem(at: URL, completionHandler: @escaping (Error?) -> Void) {
         queue.async {
-            let success = self.session.sftp.removeFile(atPath: at.path)
+            let success = self.session.sftp.removeFile(atPath: Self.normalizedSFTPPath(at.path))
             if success {
                 self.readBaselines.removeValue(forKey: at.path)
                 completionHandler(nil)
@@ -360,9 +378,9 @@ extension SFTPFileSystemProvider: FileSystemProvider {
     func contents(at: URL, completionHandler: @escaping (Data?, Error?) -> Void) {
         queue.async {
             // TODO: Support OutputStream
-            let data = self.session.sftp.contents(atPath: at.path)
+            let data = self.session.sftp.contents(atPath: Self.normalizedSFTPPath(at.path))
             if data != nil {
-                if let mtime = self.session.sftp.infoForFile(atPath: at.path)?.modificationDate?.timeIntervalSince1970 {
+                if let mtime = self.session.sftp.infoForFile(atPath: Self.normalizedSFTPPath(at.path))?.modificationDate?.timeIntervalSince1970 {
                     self.readBaselines[at.path] = mtime
                 }
                 completionHandler(data, nil)
@@ -386,7 +404,7 @@ extension SFTPFileSystemProvider: FileSystemProvider {
             // The baseline is refreshed on abort so an explicit overwrite
             // retry proceeds.
             if let baseline = self.readBaselines[at.path] {
-                let current = self.session.sftp.infoForFile(atPath: at.path)?.modificationDate?.timeIntervalSince1970
+                let current = self.session.sftp.infoForFile(atPath: Self.normalizedSFTPPath(at.path))?.modificationDate?.timeIntervalSince1970
                 if current != baseline {
                     NSLog("[SFTP] Refusing to overwrite \(at.path): remote file changed since read")
                     if let current = current {
@@ -398,9 +416,9 @@ extension SFTPFileSystemProvider: FileSystemProvider {
                     return
                 }
             }
-            let success = self.session.sftp.writeContents(content, toFileAtPath: at.path)
+            let success = self.session.sftp.writeContents(content, toFileAtPath: Self.normalizedSFTPPath(at.path))
             if success {
-                if let mtime = self.session.sftp.infoForFile(atPath: at.path)?.modificationDate?.timeIntervalSince1970 {
+                if let mtime = self.session.sftp.infoForFile(atPath: Self.normalizedSFTPPath(at.path))?.modificationDate?.timeIntervalSince1970 {
                     self.readBaselines[at.path] = mtime
                 }
                 completionHandler(nil)
@@ -414,7 +432,7 @@ extension SFTPFileSystemProvider: FileSystemProvider {
         at: URL, completionHandler: @escaping ([FileAttributeKey: Any?]?, Error?) -> Void
     ) {
         queue.async {
-            guard let attributes = self.session.sftp.infoForFile(atPath: at.path) else {
+            guard let attributes = self.session.sftp.infoForFile(atPath: Self.normalizedSFTPPath(at.path)) else {
                 completionHandler(nil, SFTPError.FailedToPerformOperation)
                 return
             }
@@ -790,7 +808,7 @@ class SFTPGitServiceProvider: NSObject, GitServiceProvider {
     }
 
     private var gitCommandPrefix: String {
-        let path = workingURL.path
+        let path = SFTPFileSystemProvider.normalizedSFTPPath(workingURL.path)
         if path.isEmpty {
             return "git -C ~"
         }
@@ -1004,7 +1022,7 @@ class SFTPGitServiceProvider: NSObject, GitServiceProvider {
             return relative.isEmpty ? "." : relative
         }
         if let url = URL(string: pathString), !url.path.isEmpty {
-            return url.path
+            return SFTPFileSystemProvider.normalizedSFTPPath(url.path)
         }
         return pathString.isEmpty ? "." : pathString
     }
