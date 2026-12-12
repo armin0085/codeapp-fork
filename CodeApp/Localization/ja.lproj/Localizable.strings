@@ -1,0 +1,702 @@
+/*
+  Localizable.strings
+  Code App
+
+  Created by yuki futami on 2023/01/05.
+  
+*/
+
+"Welcome Message" =
+"# Code App
+##### **v1.12.4 (2026 年 11 月)**
+#### 開始
+[新しいファイル](https://thebaselab.com/code/newfile)
+[ファイルを開く](https://thebaselab.com/code/openfile)
+[フォルダーを開く](https://thebaselab.com/code/openfolder)
+
+#### ヘルプ
+[ドキュメント](https://code.thebaselab.com)
+[GitHub](https://github.com/thebaselab/codeapp)
+[Email](mailto:support@thebaselab.com)
+[X](https://x.com/thebaselab)
+";
+
+"Changelog.message" =
+"
+### 1.12.4 (2026 年 11 月)
+- ペルシア語サポート
+- さまざまな不具合を修正
+- 貢献してくれた @YONN2222 に特別感謝
+
+### 1.12.3 (2026 年 9 月)
+- 設定でトルコ語が表示されない問題を修正
+- iOS 27 との互換性を改善
+
+### 1.12.2 (2026 年 6 月)
+- Git GUI の不具合を修正
+- トルコ語サポート
+- 貢献してくれた @iEmirRekt に特別感謝
+
+### 1.12.1 (2026 年 3 月)
+- SSH ディレクトリの不具合を修正
+
+### 1.12.0 (Feburary 2026)
+- マルチターミナルに対応
+- ターミナルの修飾キーに対応
+- @ThalesMMS の貢献に特別感謝
+
+### 1.11.0 (2026 年 1 月)
+- Liquid Glass UI の採用
+
+### 1.10.4 (2025 年 9 月)
+- diff エディターに関するバグ修正
+
+### 1.10.3 (2025 年 9 月)
+- バグ修正
+
+### 1.10.2 (2025 年 3 月)
+- ロシア語のローカライズ
+
+### 1.10.1 (2024 年 10 月)
+- バグ修正
+
+### 1.10.0 (2024 年 10 月)
+- Python および Java の言語サーバー
+- Monaco エディターでのより多くの言語のサポート
+
+### 1.9.0 (2024 年 7 月)
+- SSH
+   - プロキシジャンプ
+   - 2FA / キーボードインタラクティブ認証
+- 特定のSSH Gitリポジトリがクローンできない問題を修正
+
+### 1.8.0 (2024 年 6 月)
+- エディター
+  - Runestoneエディターモード（ネイティブのテキスト選択コントロールを備えたエディター）
+  - Kotlinのシンタックスハイライト
+  - キーボードツールバーを再起動せずに有効/無効にできるようになりました
+- ターミナルの強化
+  - カスタムフォント
+  - キーボードツールバー
+
+### 1.7.4 (2024 年 5 月)
+- キーボードツールバーを使用してテキストを貼り付ける際の問題を修正
+
+### 1.7.3 (2024 年 5 月)
+- キーボードツールバーを無効にできない問題を修正
+
+### 1.7.2 (2024 年 5 月)
+- ローカル Java / Node.js での対話型入力
+- 複数ファイルの Java プログラムの問題を修正
+
+### 1.7.1 (2024 年 3 月)
+- 実行中のCプログラムを終了する機能
+
+### 1.7.0 (2024 年 2 月)
+- Vimモード
+- エクスプローラーでファイルやフォルダーをドラッグ アンド ドロップ
+- ユーザーがインストールしたフォントを使用する機能
+- stdc++.h 内のサポートされていないヘッダーを削除します。
+- エディターのスクロールの改善
+
+### 1.6.0 (2024 年 1 月)
+- ローカル言語の強化
+   - ローカル Java (OpenJDK 8)
+     - 「javac」および「java」コマンドを使用して、Java プログラムをオフラインでコンパイルして実行できるようになりました
+   - Node.js 18.19.0
+   - PHP 8.3.2 (Zlib あり)
+- ファイル削除時の確認プロンプトはオプションになり、デフォルトでは無効になりました
+
+### 1.5.3 (2023 年 12 月)
+- ターミナルがデフォルトで ~ になるバグを修正
+
+### 1.5.2 (2023 年 12 月)
+- SSH リモートがシンボリック リンクを解決するようになりました
+
+### 1.5.1 (2023 年 10 月)
+- FTPリモートの問題を修正
+- コンパクト画面で [ポート転送] タブが常に表示されるバグを修正
+
+### 1.5.0 (2023 年 10 月)
+- SSHリモートでのポートフォワーディング
+- 特定の SSH リモートが認証できない問題を修正
+- リモート接続時にホームパスを解決するオプション
+
+### 1.4.7 (2023 年 9月)
+- SSHリモートのいくつかの問題を修正
+
+### 1.4.6 (2023 年 8 月)
+- バージョン管理
+   - 認証
+     - SSHキー認証
+     - 複数の認証情報
+   - 新機能
+     - リモートからのプル
+     - 紛争解決
+     - ブランチとタグの作成/削除
+     - タグのプッシュ
+     -lg2コマンド
+- その他の改善点
+   - サイドバーの幅を調整可能
+   - Clang の bits/stdc++.h ヘッダー
+   - ローカル C コンパイラの代わりにリモート C コンパイラを使用するオプション
+   - キーファイルがインポートできないバグを修正
+   - iOS ロックダウン モードのサポート
+   
+### v1.4.5 (2023年 7月)
+- iCloud ファイルを適切に処理する
+- UIの改善
+
+### v1.4.4 (2023年 5月)
+- フォント合字を無効にするオプション
+- インメモリ SSH 秘密鍵
+- その他の改善
+
+### v1.4.3 (2023年 1月)
+- バグの修正
+- 日本語化
+- コミュニティ テンプレート
+
+### v1.4.1 (2022年 12月)
+- バグの修正
+
+### v1.4.0 (2022年 12月)
+- 分割ビューのサポート
+- PDFプレビュー
+- 全体的なパフォーマンスと安定性の向上
+
+### v1.3.6 (2022年 10月)
+- Node.js を v16.17.0 にアップグレード
+- svelte のシンタックスハイライト
+- 新しいエディターのテーマの追加
+- 端末終了シグナルを適切に処理します
+- `code` コマンドによるディレクトリのオープンをサポート
+- emmet が動作しないバグを修正
+
+### v1.3.5 (2022年 9月)
+- UI の改善
+- エクスプローラーでのファイル移動のサポート
+- リモート サーバーからのファイルのダウンロードのサポート
+- git push 用に異なるリモートを選択する機能
+### v1.3.4 (2022年 6月)
+- SFTP の端末サポート
+- Fira Code とカスタム フォントのサポート
+- 韓国語ローカライズ
+- 新しいドキュメントの Web サイト
+- 一般的な改善
+### v1.3.3 (2022年 5月)
+- バグの修正
+### v1.3.2 (2022年 5月)
+- 既存のユーザーがテーマにアクセスできないバグを修正
+### v1.3.1 (2022年 5月)
+- バグの修正
+- カスタム Java エントリ クラス名を使用できるようになりました
+- Code+ のご紹介 - Code をすべての人に提供し、すべてのテーマのロックを解除できるサブスクリプションサービスです。 既存のユーザーは引き続きアプリにフルアクセスできます。
+### v1.3.0 (2022年 5月)
+- リモートサポート (SFTP および FTP)
+- 動的タイプのサポート
+- 実験的機能: テキストファイルのスペルチェック
+### v1.2.13 (2022年 3月)
+- iOS 15.4 との互換性
+- Node.js の国際化サポート
+### v1.2.12 (2022年 3月)
+- 重大なバグ修正
+### v1.2.10 (2022年 3月)
+- カスタム キーボード ショートカット
+- 行番号の上をスライドしてテキストを選択
+- UI の改善
+- エディターが時々読み込まれない問題を修正
+- Node.js 16.13.2
+### v1.2.9 (2022年 1月)
+- 問題を修正:
+   - 特定のキーがヨーロッパのキーボード レイアウトで機能しない (#237)
+   - `curl` が機能しなくなりました (#330)
+   - デフォルトの引数により、一部の npm コマンドがクラッシュする (#326)
+### v1.2.8 (2021年 12月)
+- 問題を修正:
+   - ssh-keygen が原因で端末が停止する (#314)
+   - エディターで空白の画面が表示されることがある
+- Terraform の構文強調表示を追加 (#319)
+### v1.2.7 (2021年 12月)
+- 一般的な改善
+### v1.2.6 (2021年 9月)
+- 最新の iOS バージョンとの互換性
+- その他の改善
+### v1.2.5 (2021年 7月)
+- ターミナル
+   - clang / clang++ に関するいくつかの問題を修正しました
+### v1.2.4 (2021年 6月)
+- エディター
+   - マウス/トラックパッドの選択が機能しなくなる問題を修正
+   - TypeScript 定義を 4.2.4 に更新
+- インターフェース
+   - iPhone 用の新しいコンパクトなサイドバーデザイン
+   - エディターのタブを並べ替える機能
+   - Xcode テーマの読みやすさの向上
+   - コンテキスト メニューでファイルまたはフォルダを複製する機能
+- パフォーマンス
+   - ファイル アプリから SMB ドライブを開く際のパフォーマンスの向上
+- Git
+   - さまざまなリポジトリ リモートとの互換性の向上
+   - インライン Diff インジケーター
+   - 実験的な Git CLI ツール
+- ターミナル
+   - ファイルパスのオートコンプリート
+   - `code <file>` を使用してエディタでコードを開く
+- ランタイム
+   - Clang (`clang main.c` と `./a.out` で C プログラムを実行)
+   - Clang++ (`clang++ main.cpp` と `./a.out` で C++ プログラムを実行)
+   - PHP (`php` で PHP プログラムを実行し、`php -S localhost:<port>` で Web サーバーをホストします)
+
+---
+
+### 1.12.0 (2026年2月)
+- マルチターミナルに対応
+- ターミナルの修飾キーに対応
+- @ThalesMMS の貢献に特別感謝
+
+- エディター
+   - 6 つの追加カラー テーマ
+   - 読み取り専用モード
+   - @types 定義のサポート
+   - 複数ファイル検索
+- Python ランタイム
+   - 組み込みの Matplotlib、Pandas
+- その他
+   - UI 状態の復元
+   - ドイツ語のローカライズ
+   - バグ修正とその他の改善
+
+---
+
+### v1.2.1 (2021年 3月)
+- Node.js ランタイム
+   - Javascript をオフラインで実行する
+   - npm モジュールをインストールする
+   - Javascript コマンドをグローバルにインストールする (tsc、prettier など)
+   - 新しい端末コマンド: npm、npx、node
+- Python 3.9.2 ランタイム
+   - Python をオフラインで実行
+   - pip でモジュールをインストールする
+   - Python コマンドをグローバルにインストールする
+   - 新しい端末コマンド: pip、python、python3
+- エディター
+   - 「問題」タブ
+   - 新しいマークダウン スタイル
+   - Vue の構文強調表示
+   - リフレッシュ レートの高いデバイス向けのスムーズ スクロール オプション
+- ターミナル
+   - 明るい配色をサポートするようになりました
+- ファイルエクスプローラー
+   - 行の高さを減らしました
+- バグの修正
+
+---
+
+### v1.1.9 (2021年 2月)
+- 言語
+   - より速い実行
+- バグの修正
+
+---
+
+### v1.1.8 (2021年 2月)
+- テキストエディタ
+   - TextMate 文法への移行 (より高度な構文の強調表示)
+   - より多くの言語のサポート (Groovy、HLSL、Log、Makefile、Shaderlab、Fortran、Matlab)
+   - エディターが時々ポインターをクリックしないバグを修正しました
+   - 新しいキーボード ツールバー
+- バージョン管理
+   - パフォーマンスと信頼性の向上
+   - ステージングの変更
+   - ブランチの切り替え
+   - デタッチヘッドモード
+   - 変更を元に戻す
+- 言語
+   - Groovyのサポート
+- ビルトイン ターミナル
+   - SSHのサポート
+   - バグの修正
+- エクスプローラー
+   - サイドバーをオフにすると、ディレクトリの折りたたみ状態が保持されるようになりました
+   - フォルダ名をタップしてフォルダを展開する機能
+- その他
+   - サイドバーの幅が縮小されました
+   - 新しい構文強調表示システムをサポートするために、テーマが一時的に削除されました
+   - JSON Intellisense は一時的に無効になっています
+
+---
+
+### v1.1.7 (2021年 1月)
+- テキストエディタ
+   - コードを実行するか、キーボードを閉じると、変更がディスクに書き込まれるようになりました
+   - 仮想キーボードが時々表示されない問題を修正
+- バージョン管理
+   - プライベート リポジトリのクローン作成機能
+   - リモートからプッシュ、プル、同期する機能
+   - 複製されたリポジトリに適切な名前が付けられない問題を修正
+- ビルトイン ターミナル
+   - 70 以上の Linux コマンド (ls、cd、nslookup など)
+   - パイピング、履歴、補完などの Bash ライクなユーザー プリミティブ
+   - Tab キーを押して、使用可能なすべてのコマンドを表示します
+- エクスプローラー
+   - ファイルとディレクトリがアルファベット順にソートされるようになりました
+   - ドットで始まるファイルまたはディレクトリはデフォルトで非表示になりました
+   - 2 本指のパン ジェスチャでアイテムを選択する機能
+- その他の改善
+   - Code App を使用してファイル アプリまたは他のアプリから直接ファイルを開くことができるようになりました
+   - ホーム画面からアプリのアイコンを長押しして、最近のドキュメントを表示できるようになりました
+   - タイプミスを修正
+";
+
+"Send us an Email" = "メールで報告";
+"Open an Issue on GitHub" = "GitHubで問題を報告";
+"Clear console" = "コンソールのクリア";
+"Kill Process" = "プロセスの中止";
+"Sync" = "同期";
+"Synchronize Changes" = "変更の同期(Git: Pull & Push)";
+"You don't have any open editor." = "開いているエディタがありません。";
+"This will pull remote changes down to your local repository and then push local commits to the upstream branch. Conflicts will be merged and overriden by the local copy." = "これは、リモートの変更がローカルリポジトリにプルされ、ローカルでのコミットを上流ブランチにプッシュします。競合はローカルコピーにマージされ、上書きされます。";
+"User Name" = "ユーザー名";
+"Erase" = "消去";
+"This will erase all user settings, including author identity and credentials." = "これにより、作成者の ID と資格情報を含むすべてのユーザー設定が消去されます。";
+"Erase all settings" = "すべての設定を消去";
+"Release Notes" = "リリースノート";
+
+"New File" = "新しいファイル";
+"Open File" = "開く";
+"Open Editors" = "開いているエディター";
+"EXPLORER" = "エクスプローラー";
+"Explorer" = "エクスプローラー";
+"SEARCH" = "検索";
+"Search" = "検索";
+"Results" = "結果";
+"Search Text" = "テキスト検索";
+"Search File" = "ファイル検索";
+"Quick add" = "追加";
+"Custom" = "カスタム";
+"Where" = "場所";
+"Current Folder" = "現在のフォルダ";
+"Add File" = "ファイルを追加";
+"INPUT" = "インプラント";
+"PROBLEMS" = "問題";
+"OUTPUT" = "アウトプット";
+"Options" = "オプション";
+"Close All" = "すべて閉じる";
+"Close Workspace" = "ワークスペースを閉じる";
+"Preview in Safari" = "Safariで開く";
+"Mini Map" = "ミニマップ";
+"Line Numbers" = "行番号";
+"OTHERS" = "その他";
+"Tab Size" = "タブサイズ";
+
+"Settings" = "設定";
+"General" = "一般";
+"Editor" = "編集";
+"Compiler" = "コンパイラ";
+"Accent" = "アクセント";
+"Font Size" = "フォントサイズ";
+"Editor Font Size" = "エディターのフォントサイズ";
+"Terminal Font Size" = "ターミナルのフォントサイズ";
+"Bracket Completion" = "ブラケットの補完";
+"Theme" = "テーマ";
+"Rate Code App" = "Code App を評価";
+"About" = "製品について";
+"Version" = "バージョン";
+
+"Done" = "完了";
+
+"Recent" = "最近";
+"Show in Files App" = "ファイルアプリから開く";
+"Copy Relative Path" = "相対パスをコピー";
+"Delete" = "削除";
+"Color Scheme" = "外観";
+"Dark Theme" = "ダーク";
+"Dark Themes" = "ダーク";
+"Light Theme" = "ライト";
+"Light Themes" = "ライト";
+"Text Wrap" = "テキストの折返し";
+"Render Whitespace" = "空文字の表示";
+
+"Share" = "共有";
+"Rename" = "名前の変更";
+"Assign as workspace folder" = "ワークスペースのフォルダに割り当てる";
+"Select For Compare" = "比較対象を選択";
+"Compare With Selected" = "選択項目の比較";
+"Version Control" = "バージョン管理";
+"Author Identity" = "著者のアイデンティティ";
+"Authentication" = "認証";
+"Name" = "名前";
+"Email address" = "電子メールアドレス";
+"Save" = "保存";
+"Close Editor" = "エディターを閉じる";
+"Zoom in" = "ズームイン";
+"Zoom out" = "ズームアウト";
+"Show Explorer" = "エクスプローラーを表示";
+"Show Search" = "検索を表示";
+"Show Source Control" = "バージョン管理を表示";
+"User Settings" = "ユーザー設定";
+"Show Panel" = "パネルを表示";
+"Hide Panel" = "パネルを隠す";
+"Run Code" = "実行";
+"New Folder" = "新しいフォルダー";
+
+"The folder currently opened doesn't have a git repository." = "現在開いているフォルダーには Git リポジトリがありません。";
+"Example: https://github.com/thebaselab/codeapp.git" = "例: https://github.com/thebaselab/codeapp.git";
+"Initialize Repository" = "リポジトリを初期化する";
+"Clone Repository" = "リポジトリのクローン";
+"TERMINAL" = "ターミナル";
+"Keyboard Toolbar" = "キーボードツールバー";
+"Always Open In New Tab" = "常に新しいタブで開く";
+"Changes" = "変更";
+"Message (⌘Enter to commit)" = "メッセージ (⌘Enterでコミット)";
+"Staged Changes" = "ステージされている変更";
+"No changes are made in the working directory." = "作業ディレクトリに変更はありません。";
+"Git checkout: Uncommitted Changes" = "Git チェックアウト: コミットされていない変更";
+"Uncommitted changes will be lost. Do you wish to proceed?" = "コミットされていない変更は失われます。続行しますか？";
+"No changes are made in this file" = "このファイルは変更されていません";
+
+"Smooth Scrolling" = "滑らかなスクロール";
+"Stage All Changes" = "すべての変更をステージ";
+"Push" = "プッシュ";
+"Fetch" = "フェッチ";
+
+"Welcome" = "作業の開始";
+"Licenses" = "ライセンス";
+"Version" = "バージョン";
+"Code App by thebaselab" = "Code App by thebaselab";
+"Themes" = "テーマ";
+"Read-only Mode" = "読み取り専用モード";
+"Show Welcome Page" = "ウェルカムページを表示";
+"UI State Restoration" = "UI 状態の復元";
+"Open in Tab" = "タブで開く";
+"Show Command in Terminal" = "ターミナルにコマンドを表示する";
+"Duplicate" = "複製";
+"Console Font Size" = "コンソールのフォントサイズ";
+
+"Custom Keyboard Shortcuts" = "キーボードショートカット";
+
+"Remotes" = "リモート";
+"You don't have any saved remote." = "保存されたリモートがありません。";
+"New remote" = "新しいリモート";
+"Protocol" = "プロトコル";
+"Address" = "IPアドレス";
+"Port" = "サーバポート";
+"Username" = "ユーザー名";
+"Password" = "パスワード";
+"Use Key Authentication" = "SSHで鍵認証";
+"Remember address" = "IPアドレスを覚える";
+"Connect" = "接続";
+"Disconnect" = "切断";
+"Current Remote" = "現在のリモート";
+"Remember credentials" = "資格情報を記憶する";
+"Key passphrase" = "キーパスフレーズ";
+"Show public key" = "公開鍵を表示";
+
+"Experimental Features" = "実験的機能";
+"Enable spell check in text files" = "テキストファイルでスペルチェックを有効にする";
+"Spell checking on content changed" = "コンテンツのスペルチェックが変更されました";
+
+"common.configure" = "設定";
+"common.open_folder" = "フォルダを開く";
+"common.compare" = "比較";
+"common.overwrite" = "上書き";
+"common.save" = "保存";
+"common.dont_save" = "保存しない";
+"common.cancel" = "キャンセル";
+"common.revert" = "元に戻す";
+"common.delete" = "削除";
+"common.reset" = "リセット";
+"common.done" = "完了";
+"common.import" = "インポート";
+"common.add" = "追加";
+"common.create" = "作成";
+"common.remove" = "削除";
+"common.move" = "移動";
+"common.username" = "ユーザー名";
+"common.password" = "パスワード";
+"common.continue" = "続行";
+
+"notification.source" = "Source: %@";
+
+"subscription.codeplus" = "Code+";
+"subscription.title %@" = "12ヶ月 %@ から。";
+"subscription.message" = "Codeをすべてで利用できるようにし、すべてのテーマのロックを解除します。 Codeはオープンソースのままであり、既存の機能はサブスクリプションなしで引き続き利用できます。";
+"subscription.payment.description %@ %@" = "%@ から、メンバーシップはキャンセルされるまで、毎年 %@ で自動的に更新されます。";
+"subscription.payment.disallowed" = "お使いのデバイスの設定では支払いが許可されていません。";
+"subscription.join" = "Code+ に加入";
+"code.and.privacy" = "Codeとプライバシーについて";
+"terms_of_use" = "利用規約";
+"credentials.note" = "認証情報はお使いのデバイスの Secure Enclave に保存されます。私たちはそれにアクセスすることはできません。";
+"settings.editor.font" = "フォント";
+"settings.editor.font.reset" = "デフォルトにリセット";
+"settings.editor.font.ligatures" = "フォント合字";
+"settings.editor.font.show_all_fonts" = "すべてのフォントを表示";
+"settings.editor.vim.enabled" = "Vim キーバインディングを有効にする";
+"settings.explorer.confirm_before_delete" = "削除する前に確認する";
+"settings.explorer.show_hidden_files" = "隠しファイルを表示";
+"settings.runestone.editor" = "Runestoneエディタ";
+"settings.runestone.editor.notes" = "Runestone はネイティブのテキスト選択をサポートするエディターです。このモードでは一部の機能は使用できません。";
+"settings.terminal.font" = "フォント";
+"settings.language_service" = "言語サービス";
+"settings.language_service.enable" = "言語サービスを有効にする";
+"settings.language_service.notes" = "言語サービスは、オートコンプリート、静的コード分析、その他の言語機能を提供します。この機能は現在、Python と Java で利用できます。";
+"settings.about.change_app_language" = "アプリの言語を変更";
+
+"panels.no_panel_selected" = "パネルが選択されていません";
+"sidebar.no_section_selected" = "セクションが選択されていません";
+
+"errors.script_already_running" = "スクリプトがすでに実行されています。次のスクリプトを実行する前に終了してください。";
+"errors.fs.not_implemented" = "その操作は実装されていません";
+"errors.fs.scheme_not_registered" = "ファイル URI スキームが登録されていません";
+"errors.fs.invalid_host" = "無効なホスト";
+"errors.fs.unsupported_encoding" = "サポートされていないエンコードです";
+"errors.fs.unknown" = "不明なエラー";
+"errors.fs.connection_failure" = "接続に失敗しました";
+"errors.fs.authentication_failure" = "認証に失敗しました";
+"errors.fs.attempting_to_copy_parent_to_child" = "ソースはターゲットの親です。";
+"errors.fs.attempting_to_copy_oneself" = "ソースは親と同じパスを持っています。";
+"errors.fs.already_connecting_to_a_host" = "すでにホストに接続しています。";
+"errors.fs.jumping_not_supported_for_host" = "このホストではジャンプはサポートされていません。";
+"errors.fs.missing_jumping_server" = "ジャンプサーバーが見つかりません。";
+"errors.source_control.authentication_failed" = "認証に失敗しました。Git の認証情報を設定する必要があるかもしれません。";
+"errors.source_control.clone_authentication_failed" = "認証に失敗しました。リポジトリの URL が間違っているか、Git の認証情報を設定する必要があります。";
+"errors.source_control.no_staged_changes" = "コミットする必要のあるステージされている変更はありません。";
+"errors.source_control.empty_commit_message" = "コミット メッセージを空にすることはできません";
+"errors.source_control.invalid_url" = "無効なURLです";
+"errors.unknown_file_format" = "不明なファイル形式です";
+"errors.editor_does_not_exist" = "エディターが存在しません";
+"errors.editor_is_not_ready" = "エディターの準備ができていません";
+"errors.failed_to_save_file.encoding.failed" = "ファイルの保存に失敗しました。 エンコードに失敗しました。";
+"errors.file_modified_by_another_process" = "別のプロセスによって変更されたファイルです";
+"errors.failed_to_import_key" = "キーのインポートに失敗しました";
+"errors.port_forward.service_unavailable" = "サービスが利用できません";
+"errors.port_forward.invalid_address" = "無効なアドレスです";
+"errors.port_forward.address_already_in_use" = "Errno 48: アドレスはすでに使用されています";
+"errors.operation_cancelled_by_user" = "ユーザーによって操作がキャンセルされました";
+"errors.sftp.invalid_host_url" = "無効なホスト URL";
+"errors.sftp.invalid_jump_host_url" = "無効なジャンプホスト URL";
+"errors.sftp.unable_to_start_portforward_service" = "ポートフォワードサービスを開始できません";
+"errors.sftp.auth_failure" = "認証に失敗しました";
+"errors.sftp.failed_to_perform_operation" = "操作に失敗しました";
+"errors.sftp.unable_to_start_shell" = "シェルを開始できません";
+
+"file.copy" = "コピー..";
+"file.download" = "ダウンロード..";
+"file.confirm_save %@" = "%@ に加えた変更を保存しますか?";
+"file.confirm_delete %@" = "%@ を削除しますか?";
+"file.confirm_move_into %@ %@" = "%@ を %@ から移動してもよろしいですか?";
+"file.reopen_with_encoding" = "エンコードで再オープン";
+"file.download_now" = "今すぐダウンロード";
+"file.upload" = "アップロード";
+
+"actions.new_window" = "新しいウィンドウ";
+"actions.switch_to_monaco_editor" = "Monaco エディターに切り替える";
+"actions.switch_to_runestone_editor" = "Runestone エディターに切り替える";
+
+"remote.connecting" = "ホストに接続中";
+"remote.connected" = "正常に接続されました";
+"remote.ssh_key_not_found" = "SSH キーが Documents/.ssh/id_rsaに見つかりませんでした。ターミナルで ssh-keygen を実行して生成してください。";
+"remote.reload_key" = "キーをリロードします";
+"remote.passphrase_for_private_key" = "秘密鍵のパスフレーズ";
+"remote.credentials_for %@" = "%@ の認証情報";
+"remote.enter_credentials" = "認証情報を入力してください";
+"remote.authenticate_to %@" = "%@ に認証してください";
+"remote.one_or_more_hosts_use_this_host_as_jump_proxy" = "1つ以上のホストがこのホストをジャンププロキシとして使用しています";
+"remote.confirm_delete_are_you_sure_to_delete" = "本当に削除しますか?";
+"remote.use_jump_server" = "ジャンプサーバーを使用する";
+"remote.jump_using" = "ジャンプサーバーを使用して接続";
+
+"source_control.title" = "ソース管理";
+"source_control.username" = "ユーザー名";
+"source_control.password_based_authentication" = "パスワード認証";
+"source_control.ssh_authentication" = "SSH 認証";
+"source_control.private_key_content" = "秘密鍵の内容";
+"source_control.editing_ssh_private_key" = "SSH 秘密鍵の編集";
+"source_control.pat" = "パーソナル アクセス トークン";
+"source_control.pat_or_password" = "パーソナル アクセス トークンまたはパスワード";
+"source_control.ssh_key_reset_confirmation" = "SSH キーをリセットしますか?";
+"source_control.url_specific_credentials" = "URL 固有の認証情報";
+"source_control.add_new_credentials" = "新しい認証情報を追加";
+"source_control.git_authentication" = "Git 認証";
+"source_control.repository_initialized" = "リポジトリが初期化されました";
+"source_control.commit_succeeded" = "コミットに成功しました";
+"source_control.uploading_objects" = "オブジェクトのアップロード";
+"source_control.pushing_to_remote" = "リモートにプッシュしています";
+"source_control.push_succeeded" = "プッシュが成功しました";
+"source_control.fetching_from_origin" = "origin からフェッチしています";
+"source_control.fetch_succeeded" = "フェッチに成功しました";
+"source_control.clone_succeeded" = "クローンに成功しました。";
+"source_control.cloning_into" = "%@ からクローンしています";
+"source_control.error" = "クローン エラー: %@";
+"source_control.revert_succeeded" = "元に戻しました";
+"source_control.remote_credentials" = "リモート認証情報";
+"source_control.credentials.note" = "多くの場合、パスワードの代わりに個人用アクセストークンを使用して認証する必要があります。これについて詳しく知るには:";
+"source_control.confirm_revert %@" = "%@ の変更を元に戻しますか?";
+"source_control.retrieving_changes" = "変更を取得しています";
+"source_control.community_templates" = "コミュニティ テンプレート";
+"source_control.community_templates.description" = "コミュニティ テンプレートは、#codeapp-template タグが付いた GitHub のリポジトリです。 設定メニューでこれを無効にすることができます。";
+"source_control.clone" = "クローン";
+"source_control.pull" = "プル";
+"source_control.pulling_from_remote" = "リモートからプルしています";
+"source_control.pull_succeeded" = "プルに成功しました";
+"source_control.checkout.select_branch_or_tag" = "ブランチまたはタグを選択してください";
+"source_control.public_key" = "公開鍵";
+"source_control.editing_public_key" = "公開鍵の編集";
+"source_control.key_content" = "キーの内容";
+"source_control.private_key" = "秘密鍵";
+"source_control.passphrase_optional" = "パスフレーズ (オプション)";
+"source_control.hostname" = "ホスト名";
+"source_control.credentials" = "認証情報";
+"source_control.new_credentials" = "新しい認証情報";
+"source_control.hostname_based_credentials" = "ホスト名ベースの認証情報";
+"source_control.add_key_based_credentials" = "キーベースの認証情報を追加";
+"source_control.add_password_based_credentials" = "パスワードベースの認証情報を追加";
+"source_control.create_branch" = "ブランチを作成";
+"source_control.branch_name" = "ブランチ名";
+"source_control.branch" = "ブランチ";
+"source_control.confirm_delete_branch %@" = "ブランチ %@ を削除しますか?";
+"source_control.branch_deleted" = "ブランチ %@ が削除されました";
+"source_control.tag" = "タグ";
+"source_control.create_tag" = "タグを作成";
+"source_control.tag_name" = "タグ名";
+"source_control.annotation_optional" = "注釈 (オプション)";
+"source_control.tag_created" = "タグ %@ が作成されました";
+"source_control.confirm_delete_tag" = "タグ %@ を削除しますか?";
+"source_control.tag_deleted" = "タグ %@ が削除されました";
+"source_control.pushing_tag_to_remote" = "リモートにタグをプッシュしています";
+"source_control.push" = "プッシュ";
+"source_control.commit" = "コミット";
+"source_control.message_command_enter_to_commit" = "コミットするにはメッセージを入力してください (⌘Enter)";
+
+"panel.problems.no_problems_detected" = "ワークスペースで問題は検出されませんでした。";
+"panel.execution.press_play_to_execute_code" = "実行ボタンを押すとコードが実行されます。プログラムは実行前に入力する必要があります。";
+"panel.execution.program_input" = "プログラム入力..";
+"panel.execution.input" = "インプット";
+"panel.execution.output" = "アウトプット";
+"panel.execution.split_view" = "スプリットビュー";
+"panel.execution.title" = "実行";
+
+"local.execution.title" = "ローカル実行";
+
+"remote.setup_remote_server" = "リモート アクセス機能に関するドキュメント";
+"remote.private_key_content" = "秘密鍵の内容";
+"remote.setup_note" = "キーペアを生成するには、ターミナルで ssh-keygen を実行します。 パスフレーズがない場合は空のままにします。";
+"remote.import_from_file" = "ファイルからインポート";
+"remote.port_forward.new_port_forward" = "新しいポートフォワード";
+"remote.port_forward.local_port_or_address" = "ローカル ポートまたはアドレス";
+"remote.port_forward.remote_port_or_address" = "リモート ポートまたはアドレス";
+"remote.port_forward.port_forwarding" = "ポートフォワーディング";
+"remote.port_forward.configure_description" = "ポートフォワーディングを使用すると、リモート ホストのポートをローカル ホストに転送できます。";
+"remote.port_forward.address_example" = "例えば 6000 または 127.0.0.1:6000";
+"remote.settings.ssh_remote" = "SSH リモート";
+"remote.settings.resolve_home_path" = "ホーム パスを解決する";
+
+"terminal.tab.accessibility.active" = "アクティブ";
+"terminal.tab.accessibility.running" = "実行中";
+"terminal.tab.accessibility.hint" = "タップしてこのターミナルに切り替える";
+"terminal.tab.kill" = "ターミナルを閉じる";
+"terminal.tab.kill_confirmation.title" = "ターミナルを閉じますか?";
+"terminal.tab.kill_confirmation.cancel" = "キャンセル";
+"terminal.tab.kill_confirmation.kill" = "閉じる";
+"terminal.tab.kill_confirmation.message" = "このターミナルは実行中のプロセスを持っています。本当に閉じますか?";

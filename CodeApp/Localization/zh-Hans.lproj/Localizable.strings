@@ -1,0 +1,691 @@
+/* 
+  Localizable.strings
+  Code App
+
+  Created by Ken Chung on 6/12/2020.
+  
+*/
+
+"Welcome Message" =
+"# Code App
+##### **v1.12.4 (2026 年 11 月)**
+#### 开始
+[新文件](https://thebaselab.com/code/newfile)
+[打开文件](https://thebaselab.com/code/openfile)
+[打开文件夹](https://thebaselab.com/code/openfolder)
+
+#### 支持
+[说明文件](https://code.thebaselab.com)
+[GitHub](https://github.com/thebaselab/codeapp)
+[邮箱](mailto:support@thebaselab.com)
+[X](https://x.com/thebaselab)
+";
+
+"Changelog.message" =
+"
+### 1.12.4 (2026 年 11 月)
+- 支持波斯语
+- 修复了多个错误
+- 特别感谢 @YONN2222 的贡献
+
+### 1.12.3 (2026 年 9 月)
+- 修复了土耳其语未在设置中显示的问题
+- 改进了与 iOS 27 的兼容性
+
+### 1.12.2 (2026 年 6 月)
+- 修复了 Git 图形界面的一个错误
+- 支持土耳其语
+- 特别感谢 @iEmirRekt 的贡献
+
+### 1.12.1 (2026 年 3 月)
+- 修复了 SSH 目录错误
+
+### 1.12.0 (Feburary 2026)
+- 支持多终端
+- 支持终端修饰键
+- 特别感谢 @ThalesMMS 的贡献
+
+### 1.11.0 (2026 年 1 月)
+- 采用 Liquid Glass 用户界面
+
+### 1.10.4 (2025 年 9 月)
+- 修复了 diff 编辑器相关的错误
+
+### 1.10.3 (2025 年 9 月)
+- 错误修复
+
+### 1.10.2 (2025 年 3 月)
+- 俄语本地化
+
+### 1.10.1 (2024 年 10 月)
+- 错误修复
+
+### 1.10.0 (2024 年 10 月)
+- Python 和 Java 的语言服务器
+- Monaco 编辑器支持更多语言
+
+### 1.9.0（2024 年 7 月）
+- SSH
+  - 代理跳转
+  - 2FA / 键盘交互式认证
+- 修复了某些 SSH git 存储库无法克隆的问题
+
+### 1.8.0（2024 年 6 月）
+- 编辑器
+  - Runestone 编辑器模式（具有本地文本选择控件的编辑器）
+  - Kotlin 的语法高亮
+  - 可以在不重新启动应用程序的情况下启用/禁用键盘工具栏
+- 终端增强
+  - 自定义字体
+  - 键盘工具栏
+
+### 1.7.4 (2024 年 5 月)
+- 修复了使用键盘工具栏粘贴文本的问题
+
+### 1.7.3 (2024 年 5 月)
+- 修复键盘工具栏无法禁用的问题
+
+### 1.7.2（2024 年 5 月）
+- 本地 Java / Node.js 中的交互式输入
+- 修复了多文件 Java 程序的问题
+
+### 1.7.1（2024 年 3 月）
+- 终止正在运行的 C 程序
+
+### 1.7.0（2024 年 2 月）
+- Vim模式
+- 在资源管理器中拖放文件和文件夹
+- 能够使用用户安装的字体
+- 删除 stdc++.h 中不支持的标头
+- 改进了编辑器滚动
+
+### 1.6.0（2024 年 1 月）
+- 本地编程语言增强
+   - 本地 Java (OpenJDK 8)
+     - 您现在可以使用“javac”和“java”命令离线编译和运行Java程序
+   - Node.js 18.19.0
+   - PHP 8.3.2（带 Zlib）
+- 删除文件时的确认提示现在是可选的，默认情况下禁用
+
+### 1.5.3（2023 年 12 月）
+- 修复了终端默认为 ~ 的错误
+
+### 1.5.2（2023 年 12 月）
+- SSH 远程现在解析符号链接
+
+### 1.5.1（2023 年 10 月）
+- 修复了 FTP 远程的问题
+- 修复了“端口转发”选项卡始终显示在紧凑屏幕中的错误
+
+### 1.5.0（2023 年 10 月）
+- SSH 远程端口转发
+- 修复了某些 SSH 远程无法验证的问题
+- 连接到远程时解析主路径的选项
+
+### 1.4.7（2023 年 9 月）
+- 修复 SSH 远程的一些问题
+
+### 1.4.6（2023 年 8 月）
+- 版本控制
+   - 验证
+     - SSH密钥认证
+     - 多个凭证
+   - 新功能
+     - 从远程拉取
+     - 解决冲突
+     - 创建/删除分支和标签
+     - 推送标签
+     - lg2命令
+- 其他改进
+   - 可调节侧边栏宽度
+   - Clang 中的 bits/stdc++.h 标头
+   - 选择使用远程 C 编译器而不是本地编译器
+   - 修复了无法导入关键文件的问题
+   - iOS 锁定模式支持
+
+### v1.4.5 (2023 年 7 月)
+- 改进 iCloud 文件处理
+- 用户界面改进
+
+### v1.4.4 (2023 年 5 月)
+- 启用字体连字的选项
+- 内存中的 SSH 私钥
+- 其他改进
+
+### v1.4.3 (2023 年 1 月)
+- Bug 修复
+- 日语本地化
+- 社区模板
+
+### v1.4.1 (2022 年 12 月)
+- Bug 修复
+
+### v1.4.0（2022 年 12 月）
+- PDF 预览
+- 拆分视图支持
+- 整体性能和稳定性改进
+
+### v1.3.6 (2022 年 10 月)
+- 将 Node.js 升级到 v16.17.0
+- svelte 的语法突出显示
+- 新的编辑器主题
+- 正确处理终端终止信号
+- 支持使用 `code` 命令打开目录
+- 修复了一个阻止 emmet 工作的 bug
+### v1.3.5 (2022 年 9 月)
+- 用户界面改进
+- 支持在资源管理器中移动文件
+- 支持从远程服务器下载文件
+- 能够为 git push 选择不同的遥控器
+### v1.3.4 (2022 年 6 月)
+- 对 SFTP 的终端支持
+- 支持 Fira 代码和自定义字体
+- 韩语本地化
+- 新的文档网站
+- 一般改进
+### v1.3.3 (2022 年 5 月)
+- Bug 修复
+### v1.3.2 (2022 年 5 月)
+- 修复了阻止现有用户访问主题的 Bug
+### v1.3.1 (2022 年 5 月)
+- Bug 修复
+- Code+ - 一项订阅服务，可让我们将 Code 带给所有人并解锁所有主题。现有用户继续拥有对 Code 的完全访问权限。
+### v1.3.0 (2022 年 5 月)
+- 远程支持 (SFTP 和 FTP)
+- Dynamic Type 支持
+- 实验性功能: 拼写检查文本文件
+### v1.2.13 (2022 年 3 月)
+- iOS 15.4 的兼容性
+- Node.js 的国际化支持
+### v1.2.12 (2022 年 3 月)
+- 错误修复
+### v1.2.10（2022 年 3 月）
+- 自定义键盘快捷键
+- 通过在行号上滑动来选择文本
+- 用户界面改进
+- 修复了编辑器有时无法加载的问题
+- Node.js 16.13.2
+### v1.2.9（2022 年 1 月）
+- 修复了以下问题：
+   - 某些键不适用于欧洲键盘布局 (#237)
+   - `curl` 不再有效 (#330)
+   - 默认参数使一些 npm 命令崩溃 (#326)
+### v1.2.8 (December 2021)
+- 修复了以下问题：
+  - ssh-keygen 导致终端停止 (#314)
+  - 编辑器有时会显示一个空白屏幕
+- 为 Terraform 添加语法高亮 (#319)
+### v1.2.7（December 2021)
+- 一些改进
+### v1.2.6（September 2021)
+- 与最新的 iOS 版本兼容
+- 其他改进
+### v1.2.5 (July 2021)
+- 终端
+ - 修正了关于Clang / Clang ++的一些问题
+### v1.2.4（June 2021）
+- 编辑器
+ - 解决了鼠标/触控板选择不起作用的问题
+ - 更新到TypeScript 4.2.4
+- 界面
+  - 新的 iPhone 侧边栏设计
+  - 能够对编辑器标签进行重新排序
+  - 改进了 Xcode 主题的可读性
+  - 能够在 Context Menu 中复制文件
+- 性能
+  - 从文件 App 打开 SMB 时增强了性能
+- Git
+  - 改善与 Azure DevOps 存储库的兼容性
+  - Gutter indicators
+  - Git CLI 命令 (暂不支持远程操作)
+- 终端
+  - 自动完成文件路径
+  - 在编辑器中使用 `code <file>` 打开代码
+- C / C++
+  - Clang（使用 `clang main.c` 和 `./a.out` 运行 C 程序）
+  - Clang++（使用 `clang++ main.cpp` 和 `./a.out` 运行 C++ 程序）
+- PHP
+  - php（使用 `php` 运行 PHP 程序和使用 `php -S localhost:<port>` 运行开发服务器）
+
+---
+
+### 1.12.0 (2026年2月)
+- 支持多终端
+- 支持终端修饰键
+- 特别感谢 @ThalesMMS 的贡献
+
+- 编辑器
+  - 6 个颜色主题
+  - 只读模式
+  - 支持 @types 定义
+  - 多文件搜索
+- Python
+  - 内置 Matplotlib，Pandas
+- 其他
+  - UI 状态恢复
+  - 德语的本地化
+  - 错误修复和其他改进
+
+---
+
+### v1.2.1（March 2021）
+- Node.js
+  - 离线运行 Javascript
+  - 安装模块命令 (npm install) (tsc, prettier etc.)
+  - 新的终端命令：npm, npx, node
+- Python 3.9.2
+  - 离线运行 Python
+  - 安装模块命令 (pip install)
+  - 新的终端命令：pip, python, python3
+- 编辑
+  -`问题` 标签
+  - 新的 Markdown 风格
+  - Vue的语法突出显示
+  - 平滑滚动选项 (适用于 iPad Pro)
+- 终端
+  - 现在支持浅色模式
+- 文件管理器
+  - 减少行高
+- Bug 修复
+
+---
+
+### v1.1.9 (February 2021)
+- Bug 修复
+
+---
+
+### v1.1.8 (February 2021)
+- 文本编辑器
+  - 迁移到 TextMate 语法（更高级语法突出显示）
+  - 支持更多语言（Groovy，HLSL，Log，Makefile，Shaderlab，Fortran和Matlab）
+  - 修复了编辑器有时没有反应的错误
+  - 新的键盘工具栏
+- 版本控制
+  - 改进的性能和可靠性
+  - 分期变更
+  - 切换分支
+  - 分离头模式
+  - 恢复更改
+- 语言
+  - 支持 Groovy
+- 内置终端
+  - Bug 修复
+- 资源管理器
+  - 现在在关闭侧边栏时保留目录的折叠状态
+  - 能够通过点击文件夹名称来扩展文件夹
+- 其他
+  - 侧边栏的宽度减小
+  - 现在暂时删除了主题，以支持新的语法突出显示系统
+  - 暂时禁用了 JSON Intellisense
+
+---
+
+### v1.1.7 (January 2021)
+- 编辑器
+  - 当运行代码或关闭键盘时，编辑器会保存文件
+  - 解决了有时无法显示虚拟键盘的问题
+- 版本控制
+  - 克隆私人存储库
+  - Git push, pull 和 sync
+  - 修复了克隆存储库命名不正确的问题
+- 内置终端
+  - 70+ Linux 指令 (ls, cd, nslookup等)
+  - 类似于 Bash 的功能，例如 Piping，历史记录和完成
+  - 按 Tab 键显示所有可用命令
+- 资源管理器
+  - 文件和目录现在按字母顺序排序
+  - 现在默认隐藏以点开头的文件或目录
+  - 能够以两指平移手势选择项目
+- 其他改进
+  - 您可以直接从文件应用程序或其他应用程序中使用 Code App 打开文件
+  - 可以在主屏幕上按住应用程序图标以打开最近文档
+";
+
+"Send us an Email" = "给我们发邮件";
+"Open an Issue on GitHub" = "在 GitHub 上报告问题";
+"Clear console" = "清除终端";
+"Kill Process" = "中止进程";
+"Sync" = "同步";
+"Synchronize Changes" = "同步远程变更 (Git pull & push)";
+"You don't have any open editor." = "当前没有打开的编辑器。";
+"This will pull remote changes down to your local repository and then push local commits to the upstream branch. Conflicts will be merged and overriden by the local copy." = "这会将远程更改拉取到本地存储库，然后将本地提交推送到远程分支。冲突将被本地副本合并和覆盖。";
+"User Name" = "用户名";
+"Erase" = "清除";
+"This will erase all user settings, including author identity and credentials." = "这将清除所有用户设置，包括作者身份和凭据。";
+"Erase all settings" = "清除所有设置";
+"Release Notes" = "发布说明";
+
+"New File" = "新建文件";
+"Open File" = "打开文件";
+"Open Editors" = "打开的编辑器";
+"EXPLORER" = "资源管理器";
+"Explorer" = "资源管理器";
+"SEARCH" = "搜索";
+"Search" = "搜索";
+"Results" = "结果";
+"Search Text" = "搜索文字";
+"Search File" = "搜索文件";
+"Quick add" = "新建文件";
+"Custom" = "自定义";
+"Where" = "路径";
+"Current Folder" = "当前文件夹";
+"Add File" = "新建文件";
+"INPUT" = "输入";
+"PROBLEMS" = "问题";
+"OUTPUT" = "输出";
+"Options" = "选项";
+"Close All" = "全部关闭";
+"Close Workspace" = "关闭工作区";
+"Preview in Safari" = "在 Safari 中预览";
+"Mini Map" = "小地图";
+"Line Numbers" = "行号";
+"OTHERS" = "其他";
+"Tab Size" = "Tab 宽度";
+
+"Settings" = "设置";
+"General" = "一般";
+"Editor" = "编辑器";
+"Compiler" = "编译器";
+"Accent" = "主题";
+"Font Size" = "字体大小";
+"Editor Font Size" = "编辑器字体大小";
+"Terminal Font Size" = "控制台字体大小";
+"Bracket Completion" = "自动输入括号";
+"Theme" = "主题";
+"Rate Code App" = "为 Code App 打分";
+"About" = "关于";
+"Version" = "版本";
+
+"Done" = "完成";
+
+"Recent" = "最近";
+"Show in Files App" = "在「文件」App 中打开";
+"Copy Relative Path" = "复制相对路径";
+"Delete" = "删除";
+"Color Scheme" = "颜色主题";
+"Dark Theme" = "黑暗主题";
+"Light Theme" = "浅色主题";
+"Dark Themes" = "黑暗主题";
+"Light Themes" = "浅色主题";
+"Text Wrap" = "换行";
+"Render Whitespace" = "渲染空白字符";
+
+"Share" = "分享";
+"Rename" = "重命名";
+"Assign as workspace folder" = "设置为工作文件夹";
+"Select For Compare" = "选择进行比较";
+"Compare With Selected" = "与选定内容做比较";
+"Version Control" = "版本控制";
+"Author Identity" = "作者身份";
+"Authentication" = "凭据";
+"Name" = "名字";
+"Email address" = "电子邮件";
+"Save" = "保存";
+"Close Editor" = "关闭编辑器";
+"Zoom in" = "放大";
+"Zoom out" = "缩小";
+"Show Explorer" = "显示资源管理器";
+"Show Search" = "显示搜寻";
+"Show Source Control" = "显示源代码控制";
+"User Settings" = "用户设置";
+"Show Panel" = "显示终端";
+"Hide Panel" = "隐藏终端";
+"Run Code" = "运行代码";
+"New Folder" = "新建文件夹";
+
+"The folder currently opened doesn't have a git repository." = "当前打开的文件夹没有 Git 存储库。";
+"Example: https://github.com/thebaselab/codeapp.git" = "例子: https://github.com/thebaselab/codeapp.git";
+"Initialize Repository" = "初始化存储库";
+"Clone Repository" = "克隆存储库";
+"TERMINAL" = "终端";
+"Keyboard Toolbar" = "键盘工具栏";
+"Always Open In New Tab" = "总是在新标签页中打开";
+"Changes" = "变更";
+"Message (⌘Enter to commit)" = "提交备注 (⌘ + Enter 以提交)";
+"Staged Changes" = "缓存变更";
+"No changes are made in the working directory." = "没有任何未缓存的变更。";
+"Git checkout: Uncommitted Changes" = "Git checkout: 未提交的更改";
+"Uncommitted changes will be lost. Do you wish to proceed?" = "未提交的更改将丢失。你要继续吗？";
+"No changes are made in this file" = "没有任何变更。";
+
+"Smooth Scrolling" = "平滑滚动";
+"Stage All Changes" = "缓存全部变更";
+"Push" = "推送 (Push)";
+"Fetch" = "获取 (Fetch)";
+
+"Welcome" = "欢迎";
+"Themes" = "主题";
+"Read-only Mode" = "只读模式";
+"Show Welcome Page" = "显示欢迎页面";
+"UI State Restoration" = "UI 状态恢复";
+"Open in Tab" = "在标签页中打开";
+"Show Command in Terminal" = "在终端中显示命令";
+"Duplicate" = "复制";
+"Console Font Size" = "终端字体大小";
+
+"Custom Keyboard Shortcuts" = "自定义键盘快捷键";
+
+"Remotes" = "远程";
+"You don't have any saved remote." = "您没有任何已保存的远程服务器。";
+"New remote" = "新建远程服务器";
+"Protocol" = "协议";
+"Address" = "地址";
+"Port" = "端口";
+"Username" = "用户名";
+"Password" = "密码";
+"Use Key Authentication" = "使用密钥认证";
+"Remember address" = "记住地址";
+"Connect" = "连接";
+"Disconnect" = "断开";
+"Current Remote" = "当前远程服务器";
+"Remember credentials" = "记住凭据";
+"Key passphrase" = "SSH 密钥密码";
+"Show public key" = "显示公钥";
+
+"Experimental Features" = "实验性功能";
+"Enable spell check in text files" = "在文本文件中启用拼写检查";
+"Spell checking on content changed" = "在内容改变时检查拼写";
+
+"common.configure" = "配置";
+"common.open_folder" = "打开文件夹";
+"common.compare" = "比较";
+"common.overwrite" = "覆盖";
+"common.save" = "保存";
+"common.dont_save" = "不保存";
+"common.cancel" = "取消";
+"common.revert" = "还原";
+"common.delete" = "删除";
+"common.reset" = "重置";
+"common.done" = "完成";
+"common.import" = "导入";
+"common.add" = "添加";
+"common.create" = "创建";
+"common.remove" = "移除";
+"common.move" = "移动";
+"common.username" = "用户名";
+"common.password" = "密码";
+"common.continue" = "继续";
+
+"notification.source" = "来源: %@";
+
+"subscription.codeplus" = "Code+";
+"subscription.title %@" = "12个月 %@";
+"subscription.message" = "让 Code 面向所有人可用，并解锁所有主题。Code 仍然开源，且所有现存功能都将保持免费可用。";
+"subscription.payment.description %@ %@" = "从%@开始，Code+ 将自动续订，每年%@，直到您取消。";
+"subscription.payment.disallowed" = "您的设备的配置不允许付款。";
+"subscription.join" = "订阅 Code+";
+"terms_of_use" = "使用条款";
+"code.and.privacy" = "Code 隐私政策";
+"credentials.note" = "凭据存储在您设备的 Secure Enclave 内。我们无权访问它。";
+"settings.editor.font" = "编辑器字体";
+"settings.editor.font.reset" = "重置";
+"settings.editor.font.ligatures" = "合字";
+"settings.editor.font.show_all_fonts" = "显示所有字体";
+"settings.editor.vim.enabled" = "启用 Vim";
+"settings.explorer.confirm_before_delete" = "删除前确认";
+"settings.explorer.show_hidden_files" = "显示隐藏文件";
+"settings.runestone.editor" = "Runestone编辑器";
+"settings.runestone.editor.notes" = "Runestone是一款具有本地文本选择支持的编辑器。在此模式下，某些功能无法使用。";
+"settings.terminal.font" = "字体";
+"settings.language_service" = "语言服务";
+"settings.language_service.enable" = "启用语言服务";
+"settings.language_service.notes" = "语言服务提供自动完成、静态代码分析等语言功能。此功能目前适用于 Python 和 Java。";
+"settings.about.change_app_language" = "更改应用程序语言";
+
+"panels.no_panel_selected" = "没有选中的面板";
+"sidebar.no_section_selected" = "没有选中的版面";
+
+"errors.script_already_running" = "脚本已在运行。 在运行另一个之前完成它。";
+"errors.fs.not_implemented" = "文件系统不支持此操作。";
+"errors.fs.scheme_not_registered" = "文件系统方案未注册。";
+"errors.fs.invalid_host" = "无效的主机。";
+"errors.fs.unsupported_encoding" = "不支持的编码。";
+"errors.fs.unknown" = "未知错误。";
+"errors.fs.connection_failure" = "连接失败。";
+"errors.fs.authentication_failure" = "身份验证失败。";
+"errors.fs.attempting_to_copy_parent_to_child" = "尝试将父文件夹复制到子文件夹。";
+"errors.fs.attempting_to_copy_oneself" = "尝试复制自己。";
+"errors.fs.already_connecting_to_a_host" = "已经正在连接到主机。";
+"errors.fs.jumping_not_supported_for_host" = "不支持此主机的跳转。";
+"errors.fs.missing_jumping_server" = "缺少跳转服务器。";
+"errors.source_control.authentication_failed" = "身份验证失败：您可能需要配置您的 git 凭据。";
+"errors.source_control.clone_authentication_failed" = "身份验证失败：存储库 url 错误或您需要配置 git 凭据。";
+"errors.source_control.no_staged_changes" = "没有任何缓存变更。";
+"errors.source_control.empty_commit_message" = "备注不能为空";
+"errors.source_control.invalid_url" = "无效的网址";
+"errors.unknown_file_format" = "未知文件格式";
+"errors.editor_does_not_exist" = "编辑器不存在。";
+"errors.editor_is_not_ready" = "编辑器尚未准备好。";
+"errors.failed_to_save_file.encoding.failed" = "无法保存文件。 编码失败。";
+"errors.file_modified_by_another_process" = "文件已被另一个进程修改。";
+"errors.failed_to_import_key" = "无法导入密钥。";
+"errors.port_forward.service_unavailable" = "服务不可用";
+"errors.port_forward.invalid_address" = "无效的地址";
+"errors.port_forward.address_already_in_use" = "地址已在使用中";
+"errors.operation_cancelled_by_user" = "操作被用户取消";
+"errors.sftp.invalid_host_url" = "无效的主机 URL";
+"errors.sftp.invalid_jump_host_url" = "无效的跳转主机 URL";
+"errors.sftp.unable_to_start_portforward_service" = "无法启动端口转发服务";
+"errors.sftp.auth_failure" = "身份验证失败";
+"errors.sftp.failed_to_perform_operation" = "无法执行操作";
+"errors.sftp.unable_to_start_shell" = "无法启动 shell";
+
+"file.copy" = "复制到..";
+"file.download" = "下载到..";
+"file.confirm_save %@" = "是否要保存 %@？";
+"file.confirm_delete %@" = "你确定要删除 %@ 吗？";
+"file.confirm_move_into %@ %@" = "你确定要移动 %@ 到 %@ 吗？";
+"file.reopen_with_encoding" = "使用其他编码重新打开";
+"file.download_now" = "立即下载";
+"file.upload" = "上传";
+
+"actions.new_window" = "新窗口";
+"actions.switch_to_monaco_editor" = "切换到 Monaco 编辑器";
+"actions.switch_to_runestone_editor" = "切换到 Runestone 编辑器";
+
+"remote.connecting" = "正在连接到主机";
+"remote.connected" = "连接成功";
+"remote.ssh_key_not_found" = "在 Documents/.ssh/id_rsa 中找不到 SSH 密钥。 通过在终端中运行 ssh-keygen 生成一个。";
+"remote.reload_key" = "重新加载密钥";
+"remote.passphrase_for_private_key" = "私钥密码";
+"remote.credentials_for %@" = "%@ 的凭据";
+"remote.enter_credentials" = "输入凭据";
+"remote.authenticate_to %@" = "验证到 %@";
+"remote.one_or_more_hosts_use_this_host_as_jump_proxy" = "一个或多个主机将此主机用作跳转代理";
+"remote.confirm_delete_are_you_sure_to_delete" = "您确定要删除主机吗？";
+"remote.use_jump_server" = "使用跳转服务器";
+"remote.jump_using" = "使用跳转服务器";
+
+"source_control.title" = "源码管理";
+"source_control.username" = "用户名";
+"source_control.password_based_authentication" = "基于密码的身份验证";
+"source_control.ssh_authentication" = "SSH 身份验证";
+"source_control.private_key_content" = "私钥内容";
+"source_control.editing_ssh_private_key" = "编辑 SSH 私钥";
+"source_control.pat" = "个人访问令牌";
+"source_control.pat_or_password" = "个人访问令牌或密码";
+"source_control.ssh_key_reset_confirmation" = "您确定要重置 SSH 密钥吗？";
+"source_control.url_specific_credentials" = "指定URL 的凭据";
+"source_control.add_new_credentials" = "添加新凭据";
+"source_control.git_authentication" = "Git 身份验证";
+"source_control.repository_initialized" = "存储库已初始化";
+"source_control.commit_succeeded" = "提交成功";
+"source_control.uploading_objects" = "上传中";
+"source_control.pushing_to_remote" = "推送中";
+"source_control.push_succeeded" = "推送成功";
+"source_control.fetching_from_origin" = "下载中";
+"source_control.fetch_succeeded" = "下载成功";
+"source_control.clone_succeeded" = "克隆成功";
+"source_control.cloning_into" = "克隆中: %@";
+"source_control.error" = "克隆错误: %@";
+"source_control.revert_succeeded" = "还原成功";
+"source_control.remote_credentials" = "Git 凭证";
+"source_control.credentials.note" = "在许多情况下，您需要使用个人访问令牌而不是密码来进行身份验证。 要了解更多：";
+"source_control.confirm_revert %@" = "您确定要还原 %@ 吗？";
+"source_control.retrieving_changes" = "检索变更中";
+"source_control.community_templates" = "社区模板";
+"source_control.community_templates.description" = "社区模板是 GitHub 上带有#codeapp-template 标签的存储库。 您可以在设置菜单中禁用此功能。";
+"source_control.clone" = "克隆";
+"source_control.pull" = "拉取";
+"source_control.pulling_from_remote" = "拉取中";
+"source_control.pull_succeeded" = "拉取成功";
+"source_control.checkout.select_branch_or_tag" = "选择分支或标签";
+"source_control.public_key" = "公钥";
+"source_control.editing_public_key" = "编辑公钥";
+"source_control.key_content" = "密钥内容";
+"source_control.private_key" = "私钥";
+"source_control.passphrase_optional" = "密码 (可选)";
+"source_control.hostname" = "主机名";
+"source_control.credentials" = "凭据";
+"source_control.new_credentials" = "新凭据";
+"source_control.hostname_based_credentials" = "基于主机名的凭据";
+"source_control.add_key_based_credentials" = "添加基于密钥的凭据";
+"source_control.add_password_based_credentials" = "添加基于密码的凭据";
+"source_control.create_branch" = "创建分支";
+"source_control.branch_name" = "分支名称";
+"source_control.branch" = "分支";
+"source_control.confirm_delete_branch %@" = "您确定要删除分支 %@ 吗？";
+"source_control.branch_deleted" = "分支 %@ 已删除";
+"source_control.tag" = "标签";
+"source_control.create_tag" = "创建标签";
+"source_control.tag_name" = "标签名称";
+"source_control.annotation_optional" = "注释 (可选)";
+"source_control.tag_created" = "Tag %@ erstellt";
+"source_control.confirm_delete_tag" = "您确定要删除标签 %@ 吗？";
+"source_control.tag_deleted" = "标签 %@ 已删除";
+"source_control.pushing_tag_to_remote" = "推送标签到远程";
+"source_control.push" = "推送";
+"source_control.commit" = "提交";
+"source_control.message_command_enter_to_commit" = "提交备注 (⌘ + Enter 以提交)";
+
+"panel.problems.no_problems_detected" = "工作区中未检测到问题。";
+"panel.execution.press_play_to_execute_code" = "按下播放按钮执行代码。程序输入需要在执行前填写。";
+"panel.execution.program_input" = "程序输入..";
+"panel.execution.input" = "输入";
+"panel.execution.output" = "输出";
+"panel.execution.split_view" = "分屏";
+"panel.execution.title" = "执行";
+
+"local.execution.title" = "本地执行";
+
+"remote.setup_remote_server" = "有关远程访问功能的文档";
+"remote.private_key_content" = "私钥内容";
+"remote.setup_note" = "要生成密钥，请在终端中运行 ssh-keygen。如果没有密钥密码，请留空。";
+"remote.import_from_file" = "从文件导入";
+"remote.port_forward.new_port_forward" = "新建端口转发";
+"remote.port_forward.local_port_or_address" = "本地端口或地址";
+"remote.port_forward.remote_port_or_address" = "远程端口或地址";
+"remote.port_forward.port_forwarding" = "端口转发";
+"remote.port_forward.configure_description" = "您可以使用端口转发功能将本地端口转发到远程服务器。";
+"remote.port_forward.address_example" = "例如 6000 或 127.0.0.1:6000";
+"remote.settings.ssh_remote" = "SSH 远程";
+"remote.settings.resolve_home_path" = "解析主目录路径";
+"terminal.tab.accessibility.active" = "活跃";
+"terminal.tab.accessibility.running" = "运行中";
+"terminal.tab.accessibility.hint" = "点按以切换到此终端";
+"terminal.tab.kill" = "关闭终端";
+"terminal.tab.kill_confirmation.title" = "关闭终端?";
+"terminal.tab.kill_confirmation.cancel" = "取消";
+"terminal.tab.kill_confirmation.kill" = "关闭";
+"terminal.tab.kill_confirmation.message" = "此终端有正在运行的进程。您确定要关闭它吗?";
