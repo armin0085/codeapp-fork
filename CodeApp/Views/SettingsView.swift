@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import PhotosUI
 
 struct SettingsView: View {
 
@@ -32,6 +33,8 @@ struct SettingsView: View {
     @State var showAllFonts = false
     @State var showsEraseAlert: Bool = false
     @State var showReceiptInformation: Bool = false
+    @ObservedObject var wallpaperStore = WallpaperStore.shared
+    @State var wallpaperItem: PhotosPickerItem?
 
     let colorSchemes = ["Automatic", "Dark", "Light"]
     let renderWhitespaceOptions = ["None", "Boundary", "Selection", "Trailing", "All"]
@@ -53,6 +56,33 @@ struct SettingsView: View {
                                 .environmentObject(App)
                         ) {
                             Text("Themes")
+                        }
+
+                        Toggle("Wallpaper", isOn: $wallpaperStore.enabled)
+                            .disabled(wallpaperStore.image == nil)
+                        PhotosPicker(selection: $wallpaperItem, matching: .images) {
+                            Text("Choose Wallpaper…")
+                        }
+                        .onChange(of: wallpaperItem) { newItem in
+                            guard let newItem else { return }
+                            Task {
+                                if let data = try? await newItem.loadTransferable(type: Data.self),
+                                    let uiImage = UIImage(data: data) {
+                                    wallpaperStore.setImage(uiImage)
+                                }
+                                wallpaperItem = nil
+                            }
+                        }
+                        if wallpaperStore.image != nil {
+                            Button(role: .destructive) {
+                                wallpaperStore.clearImage()
+                            } label: {
+                                Text("Remove Wallpaper")
+                            }
+                            HStack {
+                                Text("Dim")
+                                Slider(value: $wallpaperStore.dim, in: 0...0.8)
+                            }
                         }
 
                         Picker(selection: $preferredColorScheme, label: Text("Color Scheme")) {

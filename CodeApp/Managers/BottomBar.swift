@@ -12,6 +12,7 @@ struct StatusBar: View {
     @EnvironmentObject var App: MainApp
     @EnvironmentObject var statusBarManager: StatusBarManager
     @EnvironmentObject var themeManager: ThemeManager
+    @ObservedObject var wallpaperStore = WallpaperStore.shared
 
     var leftMostItems: [StatusBarItem] {
         statusBarManager.items
@@ -28,7 +29,7 @@ struct StatusBar: View {
 
     var body: some View {
         ZStack {
-            Color.init(id: "statusBar.background")
+            (wallpaperStore.isActive ? Color.clear : Color.init(id: "statusBar.background"))
             HStack(spacing: 4) {
                 ForEach(leftMostItems) { item in
                     item.view
@@ -42,6 +43,6 @@ struct StatusBar: View {
         }
         .font(.system(size: 12))
         .foregroundColor(Color.init(id: "statusBar.foreground"))
-        .background(Color.init(id: "statusBar.background"))
+        .background((wallpaperStore.isActive ? Color.clear : Color.init(id: "statusBar.background")))
     }
 }

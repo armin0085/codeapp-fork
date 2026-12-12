@@ -136,12 +136,13 @@ private struct MainView: View {
     @EnvironmentObject var createFileSheetManager: CreateFileSheetManager
     @EnvironmentObject var themeManager: ThemeManager
     @EnvironmentObject var authenticationRequestManager: AuthenticationRequestManager
+    @ObservedObject var wallpaperStore = WallpaperStore.shared
 
     @Environment(\.horizontalSizeClass) var horizontalSizeClass
     @Environment(\.colorScheme) var colorScheme: ColorScheme
 
     @AppStorage("changelog.lastread") var changeLogLastReadVersion = "0.0"
-    @AppStorage("runeStoneEditorEnabled") var runeStoneEditorEnabled: Bool = false
+    @AppStorage("runeStoneEditorEnabled") var runeStoneEditorEnabled: Bool = true
     @AppStorage("terminalOptions") var terminalOptions: CodableWrapper<TerminalOptions> = .init(
         value: TerminalOptions())
 
@@ -220,7 +221,19 @@ private struct MainView: View {
 
             }
         }
-        .background(Color.init(id: "sideBar.background").edgesIgnoringSafeArea(.all))
+        .background {
+            ZStack {
+                if wallpaperStore.isActive, let wallpaperImage = wallpaperStore.image {
+                    Image(uiImage: wallpaperImage)
+                        .resizable()
+                        .scaledToFill()
+                        .ignoresSafeArea()
+                    Color.black.opacity(wallpaperStore.dim).ignoresSafeArea()
+                } else {
+                    Color.init(id: "sideBar.background").edgesIgnoringSafeArea(.all)
+                }
+            }
+        }
         .accentColor(Color.init(id: "activityBar.inactiveForeground"))
         .navigationTitle(
             URL(string: App.workSpaceStorage.currentDirectory.url)?.lastPathComponent ?? ""

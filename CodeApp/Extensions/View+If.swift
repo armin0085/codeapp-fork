@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 extension View {
     @ViewBuilder
@@ -47,15 +48,59 @@ extension View {
     func activityBarGlassBackground(fallback: Color) -> some View {
         if #available(iOS 26.0, *) {
             background {
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .glassEffect(
-                        .regular,
-                        in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                    .padding(.vertical, 8)
-                    .padding(.horizontal, 4)
+                        WallpaperStore.shared.isActive ? .clear : .regular,
+                        in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .padding(.vertical, 6)
+                    .padding(.horizontal, 3)
             }
         } else {
             background(fallback)
         }
+    }
+}
+
+/// User-picked wallpaper shown behind the chrome (sidebar/activity/status).
+/// The editor canvas keeps its theme background for readability; glass
+/// chrome then refracts the image instead of a flat color.
+final class WallpaperStore: ObservableObject {
+    static let shared = WallpaperStore()
+
+    @Published private(set) var image: UIImage?
+    @Published var enabled: Bool {
+        didSet { UserDefaults.standard.set(enabled, forKey: "wallpaper.enabled") }
+    }
+    @Published var dim: Double {
+        didSet { UserDefaults.standard.set(dim, forKey: "wallpaper.dim") }
+    }
+
+    var isActive: Bool { enabled && image != nil }
+
+    private static var fileURL: URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("wallpaper.jpg")
+    }
+
+    private init() {
+        let storedDim = UserDefaults.standard.double(forKey: "wallpaper.dim")
+        enabled = UserDefaults.standard.bool(forKey: "wallpaper.enabled")
+        dim = storedDim > 0 ? storedDim : 0.35
+        if let data = try? Data(contentsOf: Self.fileURL) {
+            image = UIImage(data: data)
+        }
+    }
+
+    func setImage(_ uiImage: UIImage) {
+        image = uiImage
+        if let data = uiImage.jpegData(compressionQuality: 0.85) {
+            try? data.write(to: Self.fileURL, options: .atomic)
+        }
+        enabled = true
+    }
+
+    func clearImage() {
+        image = nil
+        try? FileManager.default.removeItem(at: Self.fileURL)
     }
 }
