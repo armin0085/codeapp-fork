@@ -238,8 +238,7 @@ class WorkSpaceStorage: ObservableObject {
 
                 guard let homePath,
                     let hostName = host.host,
-                    let cleanedHomePath = homePath.replacingOccurrences(of: "\\", with: "/").trimmingCharacters(in: CharacterSet(charactersIn: "/")),
-                    let baseURL = URL(string: "sftp://\(hostName)/\(cleanedHomePath)")
+                    let baseURL = URL(string: "sftp://\(hostName)/\(homePath.replacingOccurrences(of: "\\", with: "/").trimmingCharacters(in: CharacterSet(charactersIn: "/")))")
                 else {
                     return
                 }
