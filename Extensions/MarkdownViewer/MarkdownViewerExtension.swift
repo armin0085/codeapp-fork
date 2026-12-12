@@ -101,8 +101,8 @@ func codeAppPresentPrint(formatter: UIPrintFormatter, jobName: String) {
     printInfo.jobName = jobName
     printInfo.outputType = .general
     printInfo.orientation = .portrait
-    // A4 paper: 210mm x 297mm at 72pt per inch.
-    printInfo.paperSize = CGSize(width: 595.27, height: 841.89)
+    // Note: UIPrintInfo has no paperSize property on iOS; the print dialog
+    // defaults (usually A4 in this locale) apply.
 
     let controller = UIPrintInteractionController.shared
     controller.printInfo = printInfo
@@ -118,7 +118,7 @@ func codeAppPresentPrint(formatter: UIPrintFormatter, jobName: String) {
         }
     }
     guard let anchorView = anchorView else { return }
-    controller.present(from: anchorView.bounds, in: anchorView, animated: true) { _, _ in }
+    controller.present(from: anchorView.bounds, in: anchorView, animated: true) { _, _, _ in }
 }
 
 // MARK: - RTL Kit (Persian)

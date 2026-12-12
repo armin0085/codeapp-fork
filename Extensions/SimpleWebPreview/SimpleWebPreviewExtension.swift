@@ -54,7 +54,7 @@ class SimpleWebPreviewExtension: CodeAppExtension {
                     return
                 }
                 codeAppPresentPrint(
-                    formatter: UIMarkupPrintFormatter(markupText: content),
+                    formatter: UIMarkupTextPrintFormatter(markupText: content),
                     jobName: app.activeTextEditor?.url.lastPathComponent ?? "Web Preview")
             },
             shouldDisplay: { app in
