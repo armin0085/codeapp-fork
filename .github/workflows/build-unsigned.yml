@@ -38,8 +38,21 @@ jobs:
 
       - name: Archive (unsigned)
         run: |
-          set -o pipefail
-          xcodebuild archive -project Code.xcodeproj -scheme "Code App" -configuration Release -archivePath build/Code.xcarchive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" | tail -40
+          xcodebuild archive -project Code.xcodeproj -scheme "Code App" -configuration Release -archivePath build/Code.xcarchive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" > xcbuild.log 2>&1
+          status=$?
+          echo "--- compile errors ---"
+          grep -E "error:" xcbuild.log | head -60 || true
+          echo "--- last 25 lines ---"
+          tail -25 xcbuild.log
+          exit $status
+
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcbuild-log
+          path: xcbuild.log
+          retention-days: 7
 
       - name: Package IPA
         run: |
